@@ -10,9 +10,9 @@ const Game = ({ game, username }) => {
     }
 
     return (
-        <>
-            <p>Game ID: {game._id}</p>
-            <p>Username: {username}</p>
+        <div className="text-white">
+            <p>Spel ID: {game._id}</p>
+            <p>Namn: {username}</p>
 
             <div className="grid grid-cols-15 gap-1 max-w-fit">
                 {game.field.map((tile, i) => {
@@ -20,12 +20,15 @@ const Game = ({ game, username }) => {
                         <div
                             key={i}
                             onClick={() => createMove(i)}
-                            className="h-6 w-6 bg-gray-300 hover:bg-gray-600"
-                        ></div>
+                            className="h-6 w-6 bg-gray-300 hover:bg-gray-600 font-bold flex items-center justify-center cursor-pointer text-black"
+                        >
+                            {tile === username && <p>X</p>}
+                            {tile !== null && tile !== username && <p>O</p>}
+                        </div>
                     )
                 })}
             </div>
-        </>
+        </div>
     )
 }
 
